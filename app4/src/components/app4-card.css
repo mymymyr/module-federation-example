@@ -1,0 +1,35 @@
+.app4-card {
+  border: 1px solid rgba(190, 24, 93, 0.16);
+  border-radius: 24px;
+  padding: 24px;
+  min-height: 220px;
+  background:
+    radial-gradient(circle at top left, rgba(251, 207, 232, 0.38), transparent 28%),
+    linear-gradient(180deg, rgba(255, 241, 242, 0.9), rgba(255, 255, 255, 0.96));
+}
+
+.app4-card__eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #be185d;
+}
+
+.app4-card__nested {
+  margin-top: 18px;
+}
+
+.app4-card__nested-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #831843;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app4-card__fallback {
+  color: #6b7280;
+}

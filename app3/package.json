@@ -1,0 +1,23 @@
+{
+  "name": "app3",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "rsbuild dev --port 3003",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview --port 4003"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "2.3.1",
+    "@module-federation/rsbuild-plugin": "2.3.1",
+    "@rsbuild/core": "1.7.5",
+    "@rsbuild/plugin-react": "1.4.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

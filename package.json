@@ -5,13 +5,15 @@
   "workspaces": [
     "host",
     "app1",
-    "app2"
+    "app2",
+    "app3",
+    "app4"
   ],
   "scripts": {
     "start": "npm run dev",
-    "dev": "concurrently -k -n host,app1,app2 -c blue,green,magenta \"npm run dev --workspace host\" \"npm run dev --workspace app1\" \"npm run dev --workspace app2\"",
+    "dev": "concurrently -k -n host,app1,app2,app3,app4 -c blue,green,magenta,cyan,yellow \"npm run dev --workspace host\" \"npm run dev --workspace app1\" \"npm run dev --workspace app2\" \"npm run dev --workspace app3\" \"npm run dev --workspace app4\"",
     "build": "npm run build --workspaces --if-present",
-    "preview": "concurrently -k -n host,app1,app2 -c blue,green,magenta \"npm run preview --workspace host\" \"npm run preview --workspace app1\" \"npm run preview --workspace app2\""
+    "preview": "concurrently -k -n host,app1,app2,app3,app4 -c blue,green,magenta,cyan,yellow \"npm run preview --workspace host\" \"npm run preview --workspace app1\" \"npm run preview --workspace app2\" \"npm run preview --workspace app3\" \"npm run preview --workspace app4\""
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
