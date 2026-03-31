@@ -1,0 +1,19 @@
+{
+  "name": "module-federation-rsbuild-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "host",
+    "app1",
+    "app2"
+  ],
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "concurrently -k -n host,app1,app2 -c blue,green,magenta \"npm run dev --workspace host\" \"npm run dev --workspace app1\" \"npm run dev --workspace app2\"",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "concurrently -k -n host,app1,app2 -c blue,green,magenta \"npm run preview --workspace host\" \"npm run preview --workspace app1\" \"npm run preview --workspace app2\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
