@@ -2,8 +2,6 @@ import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 
-const app2Port = process.env.NODE_ENV === 'development' ? 3002 : 4002;
-
 const shared = {
   react: {
     singleton: true,
@@ -24,9 +22,6 @@ export default defineConfig({
       manifest: true,
       exposes: {
         './App1Card': './src/components/App1Card.tsx',
-      },
-      remotes: {
-        app2: `app2@http://localhost:${app2Port}/mf-manifest.json`,
       },
       shared,
     }),

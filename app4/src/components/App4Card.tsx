@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { registerApp4Remotes } from '../federationRuntime';
 import { loadRemoteComponent } from './loadRemoteComponent';
 import './app4-card.css';
 
@@ -11,6 +12,8 @@ export interface App4CardProps {
 const RemoteApp3Card = loadRemoteComponent<
   import('app3/App3Card').App3CardProps
 >('app3/App3Card');
+
+registerApp4Remotes();
 
 export default function App4Card({
   title,

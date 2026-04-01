@@ -1,7 +1,11 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, useState } from 'react';
+import { registerApp1Remotes } from '../federationRuntime';
+import { loadRemoteComponent } from '../loadRemoteComponent';
 import './app1-card.css';
 
-const RemoteApp2Badge = lazy(() => import('app2/App2Badge'));
+registerApp1Remotes();
+
+const RemoteApp2Badge = loadRemoteComponent('app2/App2Badge');
 
 export default function App1Card() {
   const [count, setCount] = useState(1);
@@ -11,8 +15,8 @@ export default function App1Card() {
       <span className="app1-card__eyebrow">Remote app1</span>
       <h2>app1 exposes a React component</h2>
       <p>
-        This remote is also a consumer: it imports a component from `app2`
-        through Module Federation.
+        This remote is also a consumer: it loads a component from `app2`
+        through runtime Module Federation registration.
       </p>
 
       <button

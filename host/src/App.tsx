@@ -1,16 +1,18 @@
 import { loadRemote } from '@module-federation/enhanced/runtime';
 import {
   Suspense,
-  lazy,
   startTransition,
   useEffect,
   useState,
   type ComponentType,
 } from 'react';
 import { loadRemoteComponent, resolveRemoteComponent } from './loadRemoteComponent';
+import { registerHostRemotes } from './federationRuntime';
 
-const RemoteApp1Card = lazy(() => import('app1/App1Card'));
-const RemoteApp2Card = lazy(() => import('app2/App2Card'));
+registerHostRemotes();
+
+const RemoteApp1Card = loadRemoteComponent('app1/App1Card');
+const RemoteApp2Card = loadRemoteComponent('app2/App2Card');
 const RemoteApp3Card = loadRemoteComponent<
   import('app3/App3Card').App3CardProps
 >('app3/App3Card');
@@ -168,9 +170,9 @@ export function App() {
         <span className="eyebrow">Host application</span>
         <h1>Rsbuild + Module Federation 2.0</h1>
         <p>
-          `host` dynamically loads `app1` and `app2`. The `app1` remote also
-          consumes `app2`, so nested federation stays active in development and
-          production builds.
+          `host` dynamically loads all remotes through runtime registration. The
+          `app1` remote also consumes `app2`, so nested federation stays active
+          in development and production builds.
         </p>
       </section>
 
